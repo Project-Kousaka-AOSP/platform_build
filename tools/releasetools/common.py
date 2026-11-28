@@ -304,6 +304,10 @@ def BuildBootableImage(sourcedir, fs_config_file, info_dict=None):
     cmd.append("--pagesize")
     cmd.append(open(fn).read().rstrip("\n"))
 
+  dt_image = os.path.join(sourcedir, "dt.img")
+  if os.path.isfile(dt_image):
+    cmd.extend(["--dt", dt_image])
+
   args = info_dict.get("mkbootimg_args", None)
   if args and args.strip():
     cmd.extend(args.split())

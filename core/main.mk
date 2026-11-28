@@ -140,7 +140,8 @@ $(warning ************************************************************)
 $(error Directory names containing spaces not supported)
 endif
 
-# Check for the corrent jdk
+# Permit the dedicated legacy host to use OpenJDK 6.
+ifneq ($(KOUSAKA_USE_OPENJDK6),true)
 ifneq ($(shell java -version 2>&1 | grep -i openjdk),)
 $(info ************************************************************)
 $(info You are attempting to build with an unsupported JDK.)
@@ -150,6 +151,8 @@ $(info Please follow the machine setup instructions at)
 $(info $(space)$(space)$(space)$(space)https://source.android.com/source/download.html)
 $(info ************************************************************)
 $(error stop)
+endif
+
 endif
 
 # Check for the correct version of java
